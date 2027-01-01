@@ -21,3 +21,29 @@ menuToggle.addEventListener("click", function () {
     navLinks.classList.toggle("active");
 
 });
+// Scroll Reveal Animation
+
+const revealElements = document.querySelectorAll(
+    "section, .skill-card, .project-card, .detail-box, .contact-card"
+);
+
+const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("reveal-active");
+
+                observer.unobserve(entry.target);
+            }
+        });
+    },
+    {
+        threshold: 0.10,
+        rootMargin: "0px 0px -30px 0px"
+    }
+);
+
+revealElements.forEach((element) => {
+    element.classList.add("reveal");
+    revealObserver.observe(element);
+});

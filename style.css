@@ -741,6 +741,130 @@ footer hr {
 
 /* Mobile Responsive */
 
+/* =================================
+   PREMIUM HERO IMAGE
+================================= */
+
+.hero-image img {
+    width: 360px;
+    height: 360px;
+    max-width: 100%;
+
+    object-fit: cover;
+    object-position: center 20%;
+
+    border-radius: 50%;
+    border: 3px solid #00c6ff;
+
+    background: #0b1e35;
+
+    box-shadow:
+        0 0 20px rgba(0, 198, 255, 0.3),
+        0 0 45px rgba(0, 198, 255, 0.2);
+
+    animation: profileFloat 4s ease-in-out infinite;
+
+    transition: box-shadow 0.4s ease;
+}
+
+.hero-image img:hover {
+    animation-play-state: paused;
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 30px rgba(0, 198, 255, 0.5),
+        0 0 60px rgba(0, 198, 255, 0.3);
+}
+
+/* Profile Floating Animation */
+
+@keyframes profileFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* =================================
+   ANIMATED HERO BACKGROUND
+================================= */
+
+#home {
+    position: relative;
+    overflow: hidden;
+}
+
+#home::before {
+    content: "";
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    top: -150px;
+    right: -100px;
+
+    background: radial-gradient(
+        circle,
+        rgba(0, 170, 255, 0.18),
+        transparent 70%
+    );
+
+    border-radius: 50%;
+    filter: blur(40px);
+
+    animation: backgroundGlow 8s ease-in-out infinite alternate;
+
+    pointer-events: none;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes backgroundGlow {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(-100px, 80px) scale(1.2);
+    }
+
+    100% {
+        transform: translate(50px, 120px) scale(1);
+    }
+}
+
+/* =================================
+   TECHNOLOGY BADGES
+================================= */
+
+.hero-tech span {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    transition: all 0.3s ease;
+}
+
+.hero-tech i {
+    font-size: 24px;
+}
+
+.hero-tech span:hover {
+    transform: translateY(-5px);
+    border-color: #00c6ff;
+    box-shadow: 0 5px 20px rgba(0, 198, 255, 0.25);
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
 @media (max-width: 768px) {
 
     #home {
@@ -760,65 +884,321 @@ footer hr {
         justify-content: center;
     }
 
-    /* Professional Profile Image */
-
     .hero-image img {
-        width: 100%;
-        max-width: 430px;
-        height: 520px;
-        object-fit: cover;
-        object-position: center top;
-        border-radius: 30px;
-        border: 2px solid #168cff;
-
-        box-shadow:
-            0 0 20px rgba(22, 140, 255, 0.4),
-            0 0 50px rgba(22, 140, 255, 0.2);
-
-        transition: all 0.4s ease;
+        width: 300px;
+        height: 300px;
     }
 
-    .hero-image img:hover {
-        transform: translateY(-8px);
-        box-shadow: 0 0 40px rgba(22, 140, 255, 0.7);
+}
+
+@media (max-width: 480px) {
+
+    .hero-image img {
+        width: 250px;
+        height: 250px;
+    }
+
+}
+
+/* Reduce Animation for Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-image img,
+    #home::before {
+        animation: none;
+    }
+
+}
+/* =================================
+   PREMIUM CARD DESIGN
+================================= */
+
+.detail-box,
+.skill-card,
+.project-card,
+.contact-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    transition: all 0.4s ease;
+}
+
+/* Circular Style Details Cards */
+.detail-box {
+    border-radius: 30px;
+    border-left: 1px solid rgba(0, 198, 255, 0.3);
+}
+
+/* Interactive Glow Effect */
+.detail-box:hover,
+.skill-card:hover,
+.project-card:hover,
+.contact-card:hover {
+    transform: translateY(-10px);
+    border-color: #00c6ff;
+    box-shadow: 0 10px 35px rgba(0, 198, 255, 0.25);
+}
+
+/* Smooth Button Animation */
+.primary-btn,
+.secondary-btn {
+    border-radius: 30px;
+    transition: all 0.4s ease;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-5px) scale(1.04);
+}
+
+/* Smooth Section Appearance */
+section {
+    scroll-margin-top: 80px;
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* Bigger Profile Photo */
+.hero-image img {
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+    .hero-image img {
+        width: 320px;
+        height: 320px;
     }
 }
 
-/* Professional Profile Image */
-
+/* Mobile */
+@media (max-width: 480px) {
+    .hero-image img {
+        width: 270px;
+        height: 270px;
+    }
+}
+/* Premium Profile Glow */
 .hero-image img {
-    width: 100%;
-    max-width: 430px;
-    height: 520px;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 30px;
-    border: 2px solid #168cff;
-    box-shadow: 0 0 20px rgba(22, 140, 255, 0.4),
-        0 0 50px rgba(22, 140, 255, 0.2);
+    border: 5px solid #00c6ff;
+    box-shadow:
+        0 0 15px rgba(0, 198, 255, 0.6),
+        0 0 35px rgba(0, 198, 255, 0.4),
+        0 0 60px rgba(0, 198, 255, 0.2);
     transition: all 0.4s ease;
 }
 
 .hero-image img:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 0 40px rgba(22, 140, 255, 0.7);
+    box-shadow:
+        0 0 25px rgba(0, 198, 255, 0.8),
+        0 0 50px rgba(0, 198, 255, 0.6),
+        0 0 80px rgba(0, 198, 255, 0.4);
+}
+/* Profile Background Glow */
+.hero-image {
+    position: relative;
+    isolation: isolate;
 }
 
-/* Technology Icons */
+.hero-image::before {
+    content: "";
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    background: radial-gradient(
+        circle,
+        rgba(0, 198, 255, 0.25),
+        transparent 70%
+    );
+    border-radius: 50%;
+    z-index: -1;
+    animation: profileGlow 3s ease-in-out infinite alternate;
+}
 
-.hero-tech span {
-    display: inline-flex;
+@keyframes profileGlow {
+    from {
+        transform: scale(0.9);
+        opacity: 0.5;
+    }
+    to {
+        transform: scale(1.15);
+        opacity: 1;
+    }
+}
+/* Scroll Reveal Animation */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.reveal-active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Navigation Link Animation */
+
+nav a {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: -6px;
+    background: #00c6ff;
+    transition: width 0.3s ease;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+nav a:hover {
+    color: #00c6ff;
+}
+/* Premium Animated Buttons */
+
+.primary-btn,
+.secondary-btn {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.primary-btn:hover,
+.secondary-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 198, 255, 0.35);
+}
+
+.primary-btn::before,
+.secondary-btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+    );
+    transition: left 0.6s ease;
+}
+
+.primary-btn:hover::before,
+.secondary-btn:hover::before {
+    left: 100%;
+}
+/* =================================
+   PREMIUM ROUNDED NAVBAR
+================================= */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: transparent;
+    padding: 15px 0;
+}
+
+nav {
+    position: relative;
+    width: 92%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 16px 30px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
     align-items: center;
-    gap: 9px;
+
+    border-radius: 25px;
+    background: rgba(7, 20, 38, 0.94);
+    border: 1px solid rgba(0, 198, 255, 0.35);
+
+    box-shadow: 0 5px 25px rgba(0, 198, 255, 0.12);
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+nav h2 {
+    margin: 0;
+    font-size: 28px;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+}
+
+nav ul li a {
+    position: relative;
+    color: white;
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 20px;
     transition: all 0.3s ease;
 }
 
-.hero-tech i {
-    font-size: 24px;
+nav ul li a:hover {
+    color: #00c6ff;
+    background: rgba(0, 198, 255, 0.10);
 }
 
-.hero-tech span:hover {
-    transform: translateY(-5px);
-    border-color: #00c6ff;
-    box-shadow: 0 5px 20px rgba(0, 198, 255, 0.25);
+/* Mobile Navbar */
+
+@media (max-width: 768px) {
+
+    nav {
+        width: 94%;
+        padding: 12px 20px;
+    }
+
+    nav ul {
+        display: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        width: 100%;
+        background: #0b1d35;
+        border: 1px solid rgba(0, 198, 255, 0.3);
+        border-radius: 20px;
+        padding: 20px;
+        flex-direction: column;
+        gap: 15px;
+        z-index: 1001;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
 }
